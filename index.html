@@ -237,7 +237,7 @@
             background: #dcfce7;
             border-color: #16a34a;
         }
-        .cashier-picker-avatar {
+        .cashier-mini-avatar {
             width: 28px;
             height: 28px;
             border-radius: 50%;
@@ -245,20 +245,29 @@
             border: 1.5px solid #94a3b8;
             flex-shrink: 0;
         }
-        .cashier-personal-history-box {
+        .cashier-history-box {
             background: #ffffff;
             border: 1.5px solid #a7f3d0;
             border-radius: 8px;
-            padding: 7px;
+            padding: 8px;
             margin-top: 8px;
         }
-        .cashier-history-item-row {
+        .cashier-history-scroll {
+            max-height: 230px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .cashier-history-item {
             background: #f8fafc;
             border: 1px solid #e2e8f0;
-            border-radius: 6px;
-            padding: 5px 7px;
-            margin-bottom: 4px;
-            font-size: 11px;
+            border-radius: 7px;
+            padding: 6px 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
         }
         .modal-backdrop {
             display: none;
@@ -966,12 +975,12 @@
             sec: { pass: "123456", showBottom: false, assignedPowers: [] }
         };
         let fourCashiersData = {
-            cashier1: { roleTitle: "ক্যাশিয়ার", name: "ক্যাশিয়ার ১", phone: "01700000001", photo: "https://via.placeholder.com/80?text=Cashier1", active: true, balance: 0, customPass: "123456" },
-            cashier2: { roleTitle: "ক্যাশিয়ার", name: "ক্যাশিয়ার ২", phone: "01700000002", photo: "https://via.placeholder.com/80?text=Cashier2", active: false, balance: 0, customPass: "123456" },
-            cashier3: { roleTitle: "ক্যাশিয়ার", name: "ক্যাশিয়ার ৩", phone: "01700000003", photo: "https://via.placeholder.com/80?text=Cashier3", active: false, balance: 0, customPass: "123456" },
-            cashier4: { roleTitle: "ক্যাশিয়ার", name: "ক্যাশিয়ার ৪", phone: "01700000004", photo: "https://via.placeholder.com/80?text=Cashier4", active: false, balance: 0, customPass: "123456" },
-            cashier5: { roleTitle: "ক্যাশিয়ার", name: "ক্যাশিয়ার ৫", phone: "01700000005", photo: "https://via.placeholder.com/80?text=Cashier5", active: false, balance: 0, customPass: "123456" },
-            cashier6: { roleTitle: "ক্যাশিয়ার", name: "ক্যাশিয়ার ৬", phone: "01700000006", photo: "https://via.placeholder.com/80?text=Cashier6", active: false, balance: 0, customPass: "123456" }
+            cashier1: { roleTitle: "ক্যাশিয়ার", name: "ক্যাশিয়ার ১", phone: "01700000001", photo: "https://via.placeholder.com/80?text=Cashier1", active: true, balance: 0, savingsWalletBalance: 0, customPass: "123456" },
+            cashier2: { roleTitle: "ক্যাশিয়ার", name: "ক্যাশিয়ার ২", phone: "01700000002", photo: "https://via.placeholder.com/80?text=Cashier2", active: false, balance: 0, savingsWalletBalance: 0, customPass: "123456" },
+            cashier3: { roleTitle: "ক্যাশিয়ার", name: "ক্যাশিয়ার ৩", phone: "01700000003", photo: "https://via.placeholder.com/80?text=Cashier3", active: false, balance: 0, savingsWalletBalance: 0, customPass: "123456" },
+            cashier4: { roleTitle: "ক্যাশিয়ার", name: "ক্যাশিয়ার ৪", phone: "01700000004", photo: "https://via.placeholder.com/80?text=Cashier4", active: false, balance: 0, savingsWalletBalance: 0, customPass: "123456" },
+            cashier5: { roleTitle: "ক্যাশিয়ার", name: "ক্যাশিয়ার ৫", phone: "01700000005", photo: "https://via.placeholder.com/80?text=Cashier5", active: false, balance: 0, savingsWalletBalance: 0, customPass: "123456" },
+            cashier6: { roleTitle: "ক্যাশিয়ার", name: "ক্যাশিয়ার ৬", phone: "01700000006", photo: "https://via.placeholder.com/80?text=Cashier6", active: false, balance: 0, savingsWalletBalance: 0, customPass: "123456" }
         };
         let standLeadersData = { chiefName: "সেট করা নেই", presName: "সেট করা নেই", vpName: "সেট করা নেই", secName: "সেট করা নেই" };
         let standSettings = { name: "চন্দ্রিমা বাইক স্ট্যান্ড", lat: null, lng: null };
@@ -1269,68 +1278,100 @@
             if (el) el.style.display = "none";
             renderFourCashierPanels();
         }
-        function formatCashierEntryDateTime(ts) {
-            if (!ts) return "";
-            const d = new Date(Number(ts));
-            const dateStr = d.toLocaleDateString('bn-BD', { day: '2-digit', month: '2-digit', year: 'numeric' });
-            const timeStr = d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
-            return `${dateStr} | ${timeStr}`;
+        function formatCashierTxDateTime(ts) {
+            if (!ts) return "সময় অজানা";
+            const dt = new Date(Number(ts));
+            const datePart = dt.toLocaleDateString('bn-BD', { day: '2-digit', month: 'short', year: 'numeric' });
+            const timePart = dt.toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit', hour12: true });
+            return `${datePart} • ${timePart}`;
+        }
+        function buildSingleCashierMonthlyHistoryHTML(cid) {
+            const nowMs = getServerAlignedDate().getTime();
+            const thirtyDaysMs = 30 * 24 * 60 * 60 * 1000;
+            const myLogs = Object.entries(cashierHistoryData || {})
+                .map(([key, item]) => ({ id: key, ...(item || {}) }))
+                .filter(item => item.cashierId === cid && Number(item.timestamp || 0) >= (nowMs - thirtyDaysMs))
+                .sort((a, b) => Number(b.timestamp || 0) - Number(a.timestamp || 0));
+
+            if (myLogs.length === 0) {
+                return `<div style="font-size:11px; color:#64748b; text-align:center; padding:8px;">গত ১ মাসে এই ক্যাশিয়ারের কোনো লেনদেনের হিস্ট্রি নেই।</div>`;
+            }
+
+            return myLogs.map(log => {
+                const isSub = log.type === 'sub';
+                const memberObj = (log.memberPhone && samityApprovedMembers[log.memberPhone]) || {};
+                const memberPhoto = log.memberPhoto || memberObj.photo || 'https://via.placeholder.com/40?text=User';
+                const memberName = log.memberName || memberObj.name || 'অজানা সদস্য';
+                const gameAmt = log.gameAmount !== undefined ? roundMoneyCalc(log.gameAmount) : roundMoneyCalc(log.amount || 0);
+                const fundAmt = log.fundAmount !== undefined ? roundMoneyCalc(log.fundAmount) : 0;
+                const prefix = isSub ? '-' : '+';
+
+                return `
+                    <div class="cashier-history-item" style="${isSub ? 'background:#fff1f2; border-color:#fecdd3;' : ''}">
+                        <div style="display:flex; align-items:center; gap:7px; min-width:0;">
+                            <img src="${memberPhoto}" class="cashier-mini-avatar" alt="${memberName}">
+                            <div style="min-width:0;">
+                                <div style="font-size:12px; font-weight:700; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${memberName}</div>
+                                <div style="font-size:10px; color:#64748b;">🕒 ${formatCashierTxDateTime(log.timestamp)}</div>
+                            </div>
+                        </div>
+                        <div style="display:flex; flex-direction:column; align-items:flex-end; gap:2px; flex-shrink:0;">
+                            <span style="font-size:11px; font-weight:700; padding:1px 6px; border-radius:5px; background:${isSub ? '#fee2e2' : '#dcfce7'}; color:${isSub ? '#dc2626' : '#166534'};">
+                                খেলা: ${prefix}৳${gameAmt}
+                            </span>
+                            <span style="font-size:11px; font-weight:700; padding:1px 6px; border-radius:5px; background:${isSub ? '#fee2e2' : '#e0f2fe'}; color:${isSub ? '#dc2626' : '#0369a1'};">
+                                ফান্ড: ${prefix}৳${fundAmt}
+                            </span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
         }
         function renderFourCashierPanels() {
-            const oneMonthAgoMs = Date.now() - (30 * 24 * 60 * 60 * 1000);
             ALL_CASHIER_IDS.forEach((cid, idx) => {
                 const bodyEl = document.getElementById(`cashierPanelBody_${cid}`);
                 const titleEl = document.getElementById(`cashierBoxHeaderTitle_${cid}`);
                 if (!bodyEl) return;
                 const c = fourCashiersData[cid] || {};
+                const isFirstCashier = (cid === "cashier1");
                 if (titleEl) titleEl.innerText = `ক্যাশিয়ার প্যানেল ${idx + 1} (${c.name || 'সেট নেই'})`;
                 const myPending = Object.values(samityPendingPayments).filter(p => p.status === 'pending' && p.cashierId === cid);
                 const pendingHtml = myPending.length === 0
                     ? `<div style="font-size:10.5px; color:#64748b; text-align:center; padding:4px;">কোনো পেন্ডিং পেমেন্ট নেই</div>`
-                    : myPending.map(p => `
-                        <div style="background:#fff; border:1.5px solid #38bdf8; border-radius:8px; padding:7px; margin-bottom:6px;">
-                            <div style="font-size:11.5px; font-weight:700;">${p.targetName} - ৳${roundMoneyCalc(p.amount)} [${p.paymentMethod || 'bKash'}]</div>
-                            <div style="display:flex; gap:5px; margin-top:5px;">
-                                <button class="btn btn-success btn-xs" onclick="approveSamityPaymentByCashier('${p.id}', '${cid}')">✅ অ্যাপ্রুভ</button>
-                                <button class="btn btn-danger btn-xs" onclick="rejectSamityPayment('${p.id}')">❌ বাতিল</button>
-                            </div>
-                        </div>
-                    `).join('');
-                const approvedEntries = Object.entries(samityApprovedMembers);
-                if (!selectedCashierMemberForAdj[cid] && approvedEntries.length > 0) selectedCashierMemberForAdj[cid] = approvedEntries[0][0];
-                const curPhone = selectedCashierMemberForAdj[cid] || "";
-                const picked = samityApprovedMembers[curPhone];
-
-                // এই ক্যাশিয়ারের গত ১ মাসের (৩০ দিন) ব্যক্তিগত হিস্ট্রি ফিল্টার
-                const myMonthlyHistory = Object.values(cashierHistoryData)
-                    .filter(h => h && h.cashierId === cid && Number(h.timestamp || 0) >= oneMonthAgoMs)
-                    .sort((a, b) => Number(b.timestamp || 0) - Number(a.timestamp || 0));
-
-                const historyRowsHtml = myMonthlyHistory.length === 0
-                    ? `<div style="font-size:10.5px; color:#64748b; text-align:center; padding:6px;">গত ১ মাসে এই ক্যাশিয়ারের কোনো লেনদেন নেই</div>`
-                    : myMonthlyHistory.map(h => {
-                        const isFund = h.walletCategory === 'fund';
-                        const isSub = h.type === 'sub';
-                        const gameAmt = isFund ? 0 : roundMoneyCalc(h.gameAmount !== undefined ? h.gameAmount : h.amount);
-                        const fundAmt = isFund ? roundMoneyCalc(h.fundAmount !== undefined ? h.fundAmount : h.amount) : 0;
-                        const signPrefix = isSub ? '-' : '';
-                        const rowBorderColor = isSub ? '#fca5a5' : (isFund ? '#fcd34d' : '#86efac');
+                    : myPending.map(p => {
+                        const pMember = samityApprovedMembers[p.targetPhone] || {};
+                        const pPhoto = p.targetPhoto || pMember.photo || 'https://via.placeholder.com/40?text=User';
                         return `
-                            <div class="cashier-history-item-row" style="border-left: 3px solid ${rowBorderColor};">
-                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
-                                    <span style="font-size:9.5px; color:#64748b;">🕒 ${formatCashierEntryDateTime(h.timestamp)}</span>
-                                    <span style="font-size:9.5px; font-weight:700; color:${isSub ? '#dc2626' : '#059669'};">${h.note || ''}</span>
+                            <div style="background:#fff; border:1.5px solid #38bdf8; border-radius:8px; padding:7px; margin-bottom:6px;">
+                                <div style="display:flex; align-items:center; gap:7px;">
+                                    <img src="${pPhoto}" class="cashier-mini-avatar" alt="${p.targetName}">
+                                    <div style="font-size:11.5px; font-weight:700;">${p.targetName} - ৳${roundMoneyCalc(p.amount)} [${p.paymentMethod || 'bKash'}]</div>
                                 </div>
-                                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px;">
-                                    <strong style="font-size:11.5px; color:#0f172a;">👤 ${h.memberName || 'সদস্য'}</strong>
-                                    <div style="display:flex; gap:5px; align-items:center; font-size:10.5px;">
-                                        <span style="background:#dcfce7; color:#166534; padding:1px 6px; border-radius:4px; font-weight:700;">🎮 খেলা: ${signPrefix}৳${gameAmt}</span>
-                                        <span style="background:#fef3c7; color:#92400e; padding:1px 6px; border-radius:4px; font-weight:700;">🏦 ফান্ড: ${signPrefix}৳${fundAmt}</span>
-                                    </div>
+                                <div style="display:flex; gap:5px; margin-top:5px;">
+                                    <button class="btn btn-success btn-xs" onclick="approveSamityPaymentByCashier('${p.id}', '${cid}')">✅ অ্যাপ্রুভ</button>
+                                    <button class="btn btn-danger btn-xs" onclick="rejectSamityPayment('${p.id}')">❌ বাতিল</button>
                                 </div>
                             </div>
                         `;
                     }).join('');
+                const approvedEntries = Object.entries(samityApprovedMembers);
+                if (!selectedCashierMemberForAdj[cid] && approvedEntries.length > 0) selectedCashierMemberForAdj[cid] = approvedEntries[0][0];
+                const curPhone = selectedCashierMemberForAdj[cid] || "";
+                const picked = samityApprovedMembers[curPhone];
+                const pickedPhoto = (picked && picked.photo) || 'https://via.placeholder.com/40?text=User';
+
+                const actionButtonsHtml = isFirstCashier
+                    ? `
+                        <div style="display:flex; gap:5px;">
+                            <button class="btn btn-success btn-xs" style="flex:1; padding:7px;" onclick="cashierDirectAdjustMemberWallet('${cid}', 'add')">⚡ + জমা দিন</button>
+                            <button class="btn btn-danger btn-xs" style="flex:1; padding:7px;" onclick="cashierDirectAdjustMemberWallet('${cid}', 'sub')">⚡ - মাইনাস</button>
+                        </div>
+                    `
+                    : `
+                        <div style="display:flex; gap:5px;">
+                            <button class="btn btn-success btn-block btn-xs" style="padding:7px;" onclick="cashierDirectAdjustMemberWallet('${cid}', 'add')">⚡ + জমা দিন</button>
+                        </div>
+                    `;
 
                 bodyEl.innerHTML = `
                     <div style="display:flex; justify-content:space-between; align-items:center; background:#dcfce7; padding:6px 8px; border-radius:6px; margin-bottom:8px;">
@@ -1353,50 +1394,53 @@
                         <button class="btn btn-success btn-block btn-xs" onclick="saveSingleCashierConfig('${cid}')">💾 ক্যাশিয়ার তথ্য সেভ করুন</button>
                     </div>
                     <div style="background:#eff6ff; border:1px solid #93c5fd; border-radius:8px; padding:8px; margin-bottom:8px;">
-                        <div style="font-size:11px; font-weight:700; color:#1e40af; margin-bottom:4px;">💳 সদস্যের টাকা কালেক্ট (খেলা ও ফান্ড):</div>
+                        <div style="font-size:11px; font-weight:700; color:#1e40af; margin-bottom:4px;">💳 সদস্য বাছাই ও খেলার টাকা / ফান্ড জমা:</div>
                         <button type="button" class="cashier-member-picker-btn" onclick="toggleCashierMemberPicker('${cid}')">
-                            <span style="display:flex; align-items:center; gap:7px; font-size:11.5px; font-weight:700;">
-                                ${picked ? `<img src="${picked.photo || 'https://via.placeholder.com/35'}" class="cashier-picker-avatar"><span>${picked.name} - খেলা: ${formatSignedMoneyHTML(picked.weeklyPaid || 0)} | ফান্ড: ${formatSignedMoneyHTML(picked.savingsBalance || 0)}</span>` : '<span>সদস্য নির্বাচন করুন</span>'}
+                            <span style="display:flex; align-items:center; gap:7px; min-width:0;">
+                                ${picked ? `<img src="${pickedPhoto}" class="cashier-mini-avatar" alt="${picked.name}">` : ''}
+                                <span style="font-size:12px; font-weight:700; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                                    ${picked ? `${picked.name}` : 'সদস্য নির্বাচন করুন'}
+                                </span>
                             </span>
-                            <span style="font-size:11px; color:#0284c7;">▼</span>
+                            <span style="font-size:11px; color:#0284c7; flex-shrink:0;">▼</span>
                         </button>
                         <div id="cashierMemberPickerList_${cid}" class="cashier-member-picker-list">
                             ${approvedEntries.map(([mPhone, m]) => `
                                 <div class="cashier-member-option-row ${mPhone === curPhone ? 'selected' : ''}" onclick="selectCashierMemberFromPicker('${cid}', '${mPhone}')">
-                                    <span style="display:flex; align-items:center; gap:7px;">
-                                        <img src="${m.photo || 'https://via.placeholder.com/35'}" class="cashier-picker-avatar">
-                                        <span style="font-size:11.5px; font-weight:700;">${m.name}</span>
-                                    </span>
-                                    <span style="font-size:10.5px;">খেলা: ${formatSignedMoneyHTML(m.weeklyPaid || 0)} | ফান্ড: ${formatSignedMoneyHTML(m.savingsBalance || 0)}</span>
+                                    <div style="display:flex; align-items:center; gap:7px; min-width:0;">
+                                        <img src="${m.photo || 'https://via.placeholder.com/40?text=User'}" class="cashier-mini-avatar" alt="${m.name}">
+                                        <span style="font-size:12px; font-weight:700; color:#0f172a;">${m.name}</span>
+                                    </div>
+                                    <div style="font-size:10.5px; text-align:right; flex-shrink:0;">
+                                        <div>খেলা: ${formatSignedMoneyHTML(m.weeklyPaid || 0)}</div>
+                                        <div>ফান্ড: ${formatSignedMoneyHTML(m.savingsBalance || 0)}</div>
+                                    </div>
                                 </div>
                             `).join('')}
                         </div>
-                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:5px; margin-bottom:6px;">
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px; margin-bottom:7px;">
                             <div>
-                                <label class="form-label" style="color:#065f46;">🎮 খেলার টাকা (৳)</label>
-                                <input type="number" id="cAdjGameAmount_${cid}" class="form-control" placeholder="খেলার টাকা" step="any">
+                                <label class="form-label" style="color:#065f46;">🎲 খেলার টাকা (৳)</label>
+                                <input type="number" id="cGameAmount_${cid}" class="form-control" placeholder="যেমন: 200" step="any">
                             </div>
                             <div>
-                                <label class="form-label" style="color:#92400e;">🏦 ফান্ডের টাকা (৳)</label>
-                                <input type="number" id="cAdjFundAmount_${cid}" class="form-control" placeholder="ফান্ডের টাকা" step="any">
+                                <label class="form-label" style="color:#0369a1;">🏦 ফান্ডের টাকা (৳)</label>
+                                <input type="number" id="cFundAmount_${cid}" class="form-control" placeholder="যেমন: 100" step="any">
                             </div>
                         </div>
-                        <div style="display:flex; gap:5px;">
-                            <button class="btn btn-success btn-xs" style="flex:1;" onclick="cashierDirectAdjustMemberWallet('${cid}', 'add')">⚡ + জমা কালেক্ট</button>
-                            ${cid === 'cashier1' ? `<button class="btn btn-danger btn-xs" style="flex:1;" onclick="cashierDirectAdjustMemberWallet('${cid}', 'sub')">⚡ - মাইনাস</button>` : ''}
-                        </div>
+                        ${actionButtonsHtml}
                     </div>
                     <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:6px;">
                         <div style="font-size:11px; font-weight:700; margin-bottom:4px;">📥 পেন্ডিং পেমেন্ট (${myPending.length}):</div>
                         ${pendingHtml}
                     </div>
-                    <div class="cashier-personal-history-box">
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px; border-bottom:1px dashed #a7f3d0; padding-bottom:4px;">
-                            <span style="font-size:11px; font-weight:700; color:#065f46;">📜 ${c.name || ('ক্যাশিয়ার ' + (idx + 1))}-এর ১ মাসের হিস্ট্রি (${myMonthlyHistory.length}টি)</span>
-                            <span style="font-size:9.5px; color:#047857; font-weight:600;">গত ৩০ দিন</span>
+                    <div class="cashier-history-box">
+                        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #d1fae5; padding-bottom:4px; margin-bottom:6px;">
+                            <span style="font-size:11.5px; font-weight:700; color:#065f46;">📜 ${c.name || ('ক্যাশিয়ার ' + (idx + 1))}-এর নিজস্ব ১ মাসের হিস্ট্রি</span>
+                            <span style="font-size:10px; color:#047857; background:#d1fae5; padding:1px 6px; border-radius:4px;">গত ৩০ দিন</span>
                         </div>
-                        <div style="max-height:190px; overflow-y:auto;">
-                            ${historyRowsHtml}
+                        <div class="cashier-history-scroll">
+                            ${buildSingleCashierMonthlyHistoryHTML(cid)}
                         </div>
                     </div>
                 `;
@@ -1416,22 +1460,29 @@
         }
         async function cashierDirectAdjustMemberWallet(cid, type) {
             if (type === 'sub' && cid !== 'cashier1') {
-                showToast("🚫 শুধুমাত্র ১নং ক্যাশিয়ার মাইনাস করতে পারবেন!", "error");
+                showToast("🚫 শুধুমাত্র ১ নং ক্যাশিয়ার মাইনাস করতে পারবেন!", "error");
                 return;
             }
             const mPhone = selectedCashierMemberForAdj[cid];
-            const gameAmt = Math.max(0, roundMoneyCalc(document.getElementById(`cAdjGameAmount_${cid}`)?.value || 0));
-            const fundAmt = Math.max(0, roundMoneyCalc(document.getElementById(`cAdjFundAmount_${cid}`)?.value || 0));
-            if (!mPhone || !samityApprovedMembers[mPhone] || (gameAmt <= 0 && fundAmt <= 0)) {
-                showToast("⚠️ সদস্য নির্বাচন করুন এবং খেলা বা ফান্ডের টাকার পরিমাণ দিন।", "error");
+            const gameAmt = Math.max(0, roundMoneyCalc(document.getElementById(`cGameAmount_${cid}`)?.value || 0));
+            const fundAmt = Math.max(0, roundMoneyCalc(document.getElementById(`cFundAmount_${cid}`)?.value || 0));
+            const totalAmt = calcAdd(gameAmt, fundAmt);
+
+            if (!mPhone || !samityApprovedMembers[mPhone]) {
+                showToast("⚠️ আগে সদস্য নির্বাচন করুন।", "error");
                 return;
             }
+            if (totalAmt <= 0) {
+                showToast("⚠️ খেলার টাকা অথবা ফান্ডের টাকার পরিমাণ লিখুন।", "error");
+                return;
+            }
+
             const member = samityApprovedMembers[mPhone];
             const cashier = fourCashiersData[cid] || {};
             const curWallet = roundMoneyCalc(member.weeklyPaid || 0);
             const curSavings = roundMoneyCalc(member.savingsBalance || 0);
-            const curCashierGameBal = roundMoneyCalc(cashier.balance || 0);
-            const curCashierFundBal = roundMoneyCalc(cashier.savingsWalletBalance || 0);
+            const curCashierBal = roundMoneyCalc(cashier.balance || 0);
+            const curCashierFund = roundMoneyCalc(cashier.savingsWalletBalance || 0);
 
             if (type === 'add') {
                 const memberUpdates = {};
@@ -1442,68 +1493,51 @@
                     memberUpdates.totalDepositedPool = nextTotal;
                     memberUpdates.weeklyQuotaPool = nextTotal;
                     memberUpdates.dailyDrawPaid = nextTotal;
-                    await db.ref(`standConfig/fourCashiers/${cid}/balance`).set(calcAdd(curCashierGameBal, gameAmt));
                 }
                 if (fundAmt > 0) {
                     memberUpdates.savingsBalance = calcAdd(curSavings, fundAmt);
-                    await db.ref(`standConfig/fourCashiers/${cid}/savingsWalletBalance`).set(calcAdd(curCashierFundBal, fundAmt));
                 }
                 await db.ref(`tanSamity/approvedMembers/${mPhone}`).update(memberUpdates);
+
+                const cashierUpdates = {};
+                if (gameAmt > 0) cashierUpdates.balance = calcAdd(curCashierBal, gameAmt);
+                if (fundAmt > 0) cashierUpdates.savingsWalletBalance = calcAdd(curCashierFund, fundAmt);
+                await db.ref(`standConfig/fourCashiers/${cid}`).update(cashierUpdates);
             } else {
                 const memberUpdates = {};
-                if (gameAmt > 0) {
-                    memberUpdates.weeklyPaid = calcSub(curWallet, gameAmt);
-                    await db.ref(`standConfig/fourCashiers/${cid}/balance`).set(calcSub(curCashierGameBal, gameAmt));
-                }
-                if (fundAmt > 0) {
-                    memberUpdates.savingsBalance = calcSub(curSavings, fundAmt);
-                    await db.ref(`standConfig/fourCashiers/${cid}/savingsWalletBalance`).set(calcSub(curCashierFundBal, fundAmt));
-                }
+                if (gameAmt > 0) memberUpdates.weeklyPaid = calcSub(curWallet, gameAmt);
+                if (fundAmt > 0) memberUpdates.savingsBalance = calcSub(curSavings, fundAmt);
                 await db.ref(`tanSamity/approvedMembers/${mPhone}`).update(memberUpdates);
+
+                const cashierUpdates = {};
+                if (gameAmt > 0) cashierUpdates.balance = calcSub(curCashierBal, gameAmt);
+                if (fundAmt > 0) cashierUpdates.savingsWalletBalance = calcSub(curCashierFund, fundAmt);
+                await db.ref(`standConfig/fourCashiers/${cid}`).update(cashierUpdates);
             }
 
-            const nowTs = Date.now();
-            if (gameAmt > 0) {
-                await db.ref('tanSamity/cashierHistory').push({
-                    cashierId: cid,
-                    cashierName: cashier.name || cid,
-                    memberName: member.name,
-                    memberPhone: mPhone,
-                    amount: gameAmt,
-                    gameAmount: gameAmt,
-                    fundAmount: 0,
-                    walletCategory: 'game',
-                    type,
-                    note: type === 'add' ? '+ খেলার টাকা' : '- খেলার টাকা',
-                    timestamp: nowTs
-                });
-            }
-            if (fundAmt > 0) {
-                await db.ref('tanSamity/cashierHistory').push({
-                    cashierId: cid,
-                    cashierName: cashier.name || cid,
-                    memberName: member.name,
-                    memberPhone: mPhone,
-                    amount: fundAmt,
-                    gameAmount: 0,
-                    fundAmount: fundAmt,
-                    walletCategory: 'fund',
-                    type,
-                    note: type === 'add' ? '+ ফান্ডের টাকা' : '- ফান্ডের টাকা',
-                    timestamp: nowTs + 1
-                });
-            }
+            await db.ref('tanSamity/cashierHistory').push({
+                cashierId: cid,
+                cashierName: cashier.name || cid,
+                memberName: member.name,
+                memberPhone: mPhone,
+                memberPhoto: member.photo || '',
+                gameAmount: gameAmt,
+                fundAmount: fundAmt,
+                amount: totalAmt,
+                type,
+                note: `${cashier.name || cid} (${type === 'add' ? '+ জমা' : '- মাইনাস'})`,
+                timestamp: getServerAlignedDate().getTime()
+            });
 
-            if (document.getElementById(`cAdjGameAmount_${cid}`)) document.getElementById(`cAdjGameAmount_${cid}`).value = "";
-            if (document.getElementById(`cAdjFundAmount_${cid}`)) document.getElementById(`cAdjFundAmount_${cid}`).value = "";
-            showToast("✅ হিসাব ও ক্যাশিয়ার হিস্ট্রি আপডেট হয়েছে!", "success");
+            if (document.getElementById(`cGameAmount_${cid}`)) document.getElementById(`cGameAmount_${cid}`).value = "";
+            if (document.getElementById(`cFundAmount_${cid}`)) document.getElementById(`cFundAmount_${cid}`).value = "";
+            showToast(`✅ ${member.name}-এর হিসাবে খেলা ৳${gameAmt} ও ফান্ড ৳${fundAmt} ${type === 'add' ? 'জমা' : 'মাইনাস'} হয়েছে!`, "success");
         }
         async function approveSamityPaymentByCashier(reqId, cashierId) {
             const req = samityPendingPayments[reqId];
             if (!req || req.status !== 'pending') return;
             const member = samityApprovedMembers[req.targetPhone];
             const amt = roundMoneyCalc(req.amount) || 0;
-            const cashier = fourCashiersData[cashierId] || {};
             if (member) {
                 const curWallet = roundMoneyCalc(member.weeklyPaid || 0);
                 const curTotal = Math.max(0, roundMoneyCalc(member.totalDepositedPool ?? member.weeklyQuotaPool ?? member.dailyDrawPaid ?? 0));
@@ -1512,21 +1546,21 @@
                     weeklyPaid: calcAdd(curWallet, amt), totalDepositedPool: nextTotal, weeklyQuotaPool: nextTotal, dailyDrawPaid: nextTotal
                 });
             }
-            const curCashierBal = roundMoneyCalc(cashier.balance || 0);
+            const curCashierBal = roundMoneyCalc(fourCashiersData[cashierId]?.balance || 0);
             await db.ref(`standConfig/fourCashiers/${cashierId}/balance`).set(calcAdd(curCashierBal, amt));
             await db.ref('tanSamity/pendingPayments/' + reqId + '/status').set('approved');
             await db.ref('tanSamity/cashierHistory').push({
                 cashierId: cashierId,
-                cashierName: cashier.name || cashierId,
+                cashierName: fourCashiersData[cashierId]?.name || cashierId,
                 memberName: req.targetName || (member && member.name) || 'সদস্য',
                 memberPhone: req.targetPhone || '',
-                amount: amt,
+                memberPhoto: (member && member.photo) || req.targetPhoto || '',
                 gameAmount: amt,
                 fundAmount: 0,
-                walletCategory: 'game',
+                amount: amt,
                 type: 'add',
-                note: `+ অনলাইন (${req.paymentMethod || 'bKash'})`,
-                timestamp: Date.now()
+                note: `অনলাইন পেমেন্ট অ্যাপ্রুভ (${req.paymentMethod || 'bKash'})`,
+                timestamp: getServerAlignedDate().getTime()
             });
             showToast("✅ পেমেন্ট অ্যাপ্রুভ হয়েছে!", "success");
         }
