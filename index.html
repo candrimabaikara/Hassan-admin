@@ -1488,7 +1488,7 @@
                         <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px; margin-bottom:7px;">
                             <div>
                                 <label class="form-label" style="color:#065f46;">🎲 খেলার টাকা (৳)</label>
-                                <input type="number" id="cGameAmount_${cid}" class="form-control" placeholder="যেমন: 200" step="any">
+                                <input type="number" id="cGameAmount_${cid}" class="form-control" placeholder="যেমন: 100" step="any">
                             </div>
                             <div>
                                 <label class="form-label" style="color:#0369a1;">🏦 ফান্ডের টাকা (৳)</label>
@@ -1508,11 +1508,11 @@
                         <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px; margin-bottom:6px;">
                             <div>
                                 <label class="form-label" style="color:#065f46;">🏆 সমিতির টাকা (৳)</label>
-                                <input type="number" id="cTransferSamityAmt_${cid}" class="form-control" placeholder="যেমন: 500" step="any">
+                                <input type="number" id="cTransferSamityAmt_${cid}" class="form-control" placeholder="যেমন: 100" step="any">
                             </div>
                             <div>
                                 <label class="form-label" style="color:#0369a1;">🏦 ফান্ডের টাকা (৳)</label>
-                                <input type="number" id="cTransferFundAmt_${cid}" class="form-control" placeholder="যেমন: 200" step="any">
+                                <input type="number" id="cTransferFundAmt_${cid}" class="form-control" placeholder="যেমন: 100" step="any">
                             </div>
                         </div>
                         <button type="button" class="btn btn-primary btn-block btn-xs" style="padding:7px;" onclick="sendCashierTransferRequest('${cid}')">📤 টাকা পাঠান (অ্যাপ্রুভ রিকোয়েস্ট)</button>
@@ -1540,16 +1540,6 @@
             }
             const sender = fourCashiersData[fromCid] || {};
             const receiver = fourCashiersData[toCid] || {};
-            const senderBal = roundMoneyCalc(sender.balance || 0);
-            const senderFund = roundMoneyCalc(sender.savingsWalletBalance || 0);
-            if (samityAmt > senderBal) {
-                showToast(`⚠️ আপনার ড্র ব্যালেন্সে পর্যাপ্ত সমিতির টাকা নেই (বর্তমান: ৳${senderBal})।`, "error");
-                return;
-            }
-            if (fundAmt > senderFund) {
-                showToast(`⚠️ আপনার ফান্ডে পর্যাপ্ত টাকা নেই (বর্তমান: ৳${senderFund})।`, "error");
-                return;
-            }
             const reqRef = db.ref('tanSamity/pendingCashierTransfers').push();
             await reqRef.set({
                 id: reqRef.key,
@@ -1581,10 +1571,6 @@
             const senderFund = roundMoneyCalc(sender.savingsWalletBalance || 0);
             const receiverBal = roundMoneyCalc(receiver.balance || 0);
             const receiverFund = roundMoneyCalc(receiver.savingsWalletBalance || 0);
-            if (samityAmt > senderBal || fundAmt > senderFund) {
-                showToast("⚠️ প্রেরক ক্যাশিয়ারের ব্যালেন্স পর্যাপ্ত না থাকায় অ্যাপ্রুভ করা যাচ্ছে না!", "error");
-                return;
-            }
             const nowTs = getServerAlignedDate().getTime();
             const updates = {};
             updates[`standConfig/fourCashiers/${fromCid}/balance`] = calcSub(senderBal, samityAmt);
