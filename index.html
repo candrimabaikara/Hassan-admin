@@ -10,7 +10,6 @@
     <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
-
     <style>
         :root {
             --primary: #4f46e5;
@@ -88,7 +87,6 @@
         }
         .btn-xs { padding: 4px 8px; font-size: 11px; border-radius: 6px; }
         .btn-block { width: 100%; }
-
         /* লগইন স্ক্রিন */
         #masterLoginGate {
             max-width: 410px;
@@ -99,7 +97,6 @@
             box-shadow: 0 20px 50px rgba(0,0,0,0.5);
             border-top: 6px solid #7c3aed;
         }
-
         /* মাস্টার ড্যাশবোর্ড */
         #masterDashboardContainer {
             display: none;
@@ -240,6 +237,51 @@
             background: #dcfce7;
             border-color: #16a34a;
         }
+        /* ১ মাসের ক্যাশিয়ার হিস্ট্রি ও ফান্ড বক্স */
+        .cashier-monthly-history-box {
+            background: #f8fafc;
+            border: 1.5px solid #94a3b8;
+            border-radius: 8px;
+            padding: 8px;
+            margin-top: 8px;
+        }
+        .cashier-monthly-history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+        }
+        .cashier-history-item-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 7px;
+            padding: 6px 8px;
+            margin-bottom: 5px;
+            font-size: 11px;
+            flex-wrap: wrap;
+        }
+        .cashier-quota-collected-tag {
+            color: #047857;
+            font-weight: 700;
+            background: #d1fae5;
+            padding: 1px 6px;
+            border-radius: 5px;
+            font-size: 10.5px;
+        }
+        .cashier-fund-inline-tag {
+            color: #1d4ed8;
+            font-weight: 700;
+            background: #dbeafe;
+            padding: 1px 6px;
+            border-radius: 5px;
+            font-size: 10.5px;
+        }
         .modal-backdrop {
             display: none;
             position: fixed;
@@ -265,7 +307,6 @@
         <span id="customToastMsg">বার্তা</span>
         <button id="customToastClose" onclick="hideToast()">✕</button>
     </div>
-
     <!-- মাস্টার অ্যাডমিন সরাসরি লগইন স্ক্রিন -->
     <div id="masterLoginGate">
         <div style="text-align: center; margin-bottom: 12px;">
@@ -273,11 +314,9 @@
             <h2 style="color: #1e1b4b; font-size: 19px;">মাস্টার কন্ট্রোল প্যানেল</h2>
             <p style="font-size: 11.5px; color: #64748b;">শুধুমাত্র নির্ধারিত মাস্টার অ্যাডমিনের জন্য সংরক্ষিত</p>
         </div>
-
         <button type="button" class="btn btn-google btn-block" style="padding: 10px 12px; font-size: 13.5px; font-weight: 700; margin-bottom: 12px;" onclick="loginMasterWithGoogle()">
             <span>🔵 Continue with Google</span>
         </button>
-
         <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px; margin-bottom: 10px;">
             <label class="form-label" style="color: #0f172a;">📱 Continue with Mobile Number (নির্ধারিত ফোন নম্বর)</label>
             <div style="display: flex; gap: 6px;">
@@ -285,7 +324,6 @@
                 <button type="button" class="btn btn-primary btn-xs" onclick="loginMasterWithPhone()">লগইন</button>
             </div>
         </div>
-
         <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px;">
             <label class="form-label" style="color: #0f172a;">✉️ জিমেইল ও পাসওয়ার্ড দিয়ে লগইন</label>
             <div class="form-group">
@@ -296,11 +334,9 @@
             </div>
             <button type="button" class="btn btn-success btn-block" style="padding: 8px;" onclick="loginMasterWithEmailPassword()">🔓 জিমেইল ও পাসওয়ার্ডে লগইন</button>
         </div>
-
         <div id="masterAuthStatusMsg" style="font-size: 11.5px; color: #047857; margin-top: 10px; text-align: center; min-height: 18px;"></div>
         <div id="currentSignedInMasterEmailBadge" style="font-size: 10.5px; color: #64748b; text-align: center; margin-top: 4px;"></div>
     </div>
-
     <!-- মাস্টার অ্যাডমিন পূর্ণাঙ্গ কন্ট্রোল ড্যাশবোর্ড -->
     <div id="masterDashboardContainer">
         <div class="master-top-header">
@@ -313,7 +349,6 @@
                 <button class="btn btn-danger btn-xs" onclick="logoutMasterGmailSession()">🚪 লগআউট</button>
             </div>
         </div>
-
         <!-- মাস্টার অ্যাডমিন: অ্যাপ চালু/বন্ধ ও দায়িত্ব বরাদ্দ -->
         <div id="masterAdvancedControls" class="admin-box" style="background:#f5f3ff; border:2px solid #8b5cf6;">
             <h4 style="color:#5b21b6;">⚡ মাস্টার অ্যাডমিন: অ্যাপ ও দায়িত্ব নিয়ন্ত্রণ</h4>
@@ -330,7 +365,6 @@
                 <button class="btn btn-success btn-block btn-xs" style="margin-top:7px;" onclick="saveMasterAssignedPowers()">💾 দায়িত্ব সেভ করুন</button>
             </div>
         </div>
-
         <!-- ২১ নম্বর: মাস্টার কন্ট্রোল (লটারি কার্ড লক, মাস্টার জিমেইল/ফোন/পাসওয়ার্ড, সাব-অ্যাডমিন পাসওয়ার্ড) -->
         <div class="admin-box" id="powerSec_masterctrl" style="background: #eef2ff; border: 2px solid #4f46e5;">
             <h4>
@@ -358,7 +392,6 @@
                 <div id="masterSubAdminPasswordsViewerContainer"></div>
             </div>
         </div>
-
         <!-- টান সমিতি ও ক্যাশিয়ার কন্ট্রোল -->
         <div class="admin-box" id="samityMasterWrapperBox" style="background: #fffbeb; border: 2.5px solid #f59e0b;">
             <h4 style="color: #b45309;">🏆 টান সমিতি ও ক্যাশিয়ার কন্ট্রোল</h4>
@@ -421,7 +454,6 @@
                     </div>
                 </div>
             </div>
-
             <!-- 2. Allow পারমিশন ও হুইল লক -->
             <div class="admin-box" id="powerSec_wheel" style="background: #fef3c7; border: 1.5px solid #fcd34d; margin-bottom: 8px;">
                 <h4>
@@ -432,7 +464,6 @@
                     <div id="adminIndividualWheelPermissionsList" style="max-height: 220px; overflow-y: auto; background: #fffbeb; padding: 6px; border-radius: 8px; border: 1px solid #fde68a;">লোড হচ্ছে...</div>
                 </div>
             </div>
-
             <!-- 3. অফিসিয়াল উইনার সেটআপ -->
             <div class="admin-box" id="powerSec_winner" style="background: #fef3c7; border: 1.5px solid #fcd34d; margin-bottom: 8px;">
                 <h4>
@@ -446,7 +477,6 @@
                     </div>
                 </div>
             </div>
-
             <!-- 4. রেজিস্ট্রেশন অন/অফ ও আবেদন অনুমোদন -->
             <div class="admin-box" id="powerSec_quota" style="background: #fef3c7; border: 1.5px solid #fcd34d; margin-bottom: 8px;">
                 <h4>
@@ -462,7 +492,6 @@
                     <div id="adminSamityPendingRegList">লোড হচ্ছে...</div>
                 </div>
             </div>
-
             <!-- ৫ থেকে ১০: ৬ জন ক্যাশিয়ার প্যানেল -->
             <div class="admin-box" id="powerSec_cashier1" style="background: #f0fdf4; border: 1.5px solid #10b981; margin-bottom: 8px;">
                 <h4><span id="cashierBoxHeaderTitle_cashier1">ক্যাশিয়ার প্যানেল ১</span><button class="btn btn-dark btn-xs" id="lockPower_cashier1" onclick="togglePowerLock('_cashier1')">🔒 লকড</button></h4>
@@ -488,7 +517,6 @@
                 <h4><span id="cashierBoxHeaderTitle_cashier6">ক্যাশিয়ার প্যানেল ৬</span><button class="btn btn-dark btn-xs" id="lockPower_cashier6" onclick="togglePowerLock('_cashier6')">🔒 লকড</button></h4>
                 <div id="containerPower_cashier6" style="opacity: 0.5; pointer-events: none;"><div id="cashierPanelBody_cashier6"></div></div>
             </div>
-
             <!-- 11. ৬ জন ক্যাশিয়ারের জমা টাকার হিসাব -->
             <div class="admin-box" id="powerSec_cashierhistory" style="background: #f0f9ff; border: 1.5px solid #0284c7; margin-bottom: 8px;">
                 <h4>
@@ -500,7 +528,6 @@
                     <div id="cashierIndividualBalancesGrid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">লোড হচ্ছে...</div>
                 </div>
             </div>
-
             <!-- 12. মেম্বার ম্যানেজমেন্ট -->
             <div class="admin-box" id="powerSec_members" style="background: white; border: 1px solid #fde68a; margin-bottom: 8px;">
                 <h4>
@@ -515,7 +542,6 @@
                 </div>
             </div>
         </div>
-
         <!-- 13. সভাপতি প্যানেল প্রোফাইল সেটআপ -->
         <div class="admin-box" id="powerSec_leaders">
             <h4><span>সভাপতি প্যানেল (নেতৃবৃন্দ সেটআপ)</span><button class="btn btn-dark btn-xs" id="lockPower_leaders" onclick="togglePowerLock('_leaders')">🔒 লকড</button></h4>
@@ -543,7 +569,6 @@
                 <button class="btn btn-success btn-block" onclick="saveLeadersInfo()">💾 সেভ করুন</button>
             </div>
         </div>
-
         <!-- 14. নোটিশ বোর্ড -->
         <div class="admin-box" id="powerSec_notice">
             <h4><span>নোটিশ বোর্ড</span><button class="btn btn-dark btn-xs" id="lockPower_notice" onclick="togglePowerLock('_notice')">🔒 লকড</button></h4>
@@ -555,7 +580,6 @@
                 </div>
             </div>
         </div>
-
         <!-- 15. স্ট্যান্ডের নাম ও GPS -->
         <div class="admin-box" id="powerSec_gps">
             <h4><span>স্ট্যান্ডের নাম ও GPS</span><button class="btn btn-dark btn-xs" id="lockPower_gps" onclick="togglePowerLock('_gps')">🔒 লকড</button></h4>
@@ -572,7 +596,6 @@
                 <p id="savedStandCoords" style="font-size: 11px; color: #475569; margin-top: 5px;"></p>
             </div>
         </div>
-
         <!-- 16. দূরবর্তী ম্যানুয়াল সিরিয়াল -->
         <div class="admin-box" id="powerSec_remote" style="background: #e0f2fe; border: 2px solid #0284c7;">
             <h4><span>দূরবর্তী ম্যানুয়াল সিরিয়াল</span><button class="btn btn-dark btn-xs" id="lockPower_remote" onclick="togglePowerLock('_remote')">🔒 লকড</button></h4>
@@ -581,7 +604,6 @@
                 <button class="btn btn-success btn-block" onclick="submitGlobalMasterManualEntry()">➕ দূরবর্তী ম্যানুয়াল সিরিয়াল</button>
             </div>
         </div>
-
         <!-- 17. রাইডার বিরতি সেটআপ ও স্পেশাল পাওয়ার -->
         <div class="admin-box" id="powerSec_break" style="background: #fffbeb; border: 1.5px solid #f59e0b;">
             <h4><span>রাইডার বিরতি সেটআপ ও স্পেশাল পাওয়ার</span><button class="btn btn-dark btn-xs" id="lockPower_break" onclick="togglePowerLock('_break')">🔒 লকড</button></h4>
@@ -621,7 +643,6 @@
                 </div>
             </div>
         </div>
-
         <!-- 18. রাইডার ম্যানেজমেন্ট -->
         <div class="admin-box" id="powerSec_rideredit">
             <h4><span>রাইডার ম্যানেজমেন্ট</span><button class="btn btn-dark btn-xs" id="lockPower_rideredit" onclick="togglePowerLock('_rideredit')">🔒 লকড</button></h4>
@@ -629,7 +650,6 @@
                 <div id="adminRegisteredListCombinedEdit">লোড হচ্ছে...</div>
             </div>
         </div>
-
         <!-- 19. লাইভ লোকেশন মনিটর -->
         <div class="admin-box" id="powerSec_location" style="background: #ecfeff; border: 2px solid #06b6d4;">
             <h4>
@@ -640,7 +660,6 @@
                 <div id="membersLiveLocationsList" style="max-height: 220px; overflow-y: auto;">লোড হচ্ছে...</div>
             </div>
         </div>
-
         <!-- 20. আইডি/নাম সংখ্যা নির্ধারণ (১–৪) -->
         <div class="admin-box" id="powerSec_multiid" style="background: #fefce8; border: 2px solid #eab308;">
             <h4>
@@ -652,7 +671,6 @@
             </div>
         </div>
     </div>
-
     <!-- সাব-অ্যাডমিন কাজ ও পাসওয়ার্ড মডাল -->
     <div class="modal-backdrop" id="subAdminPowerModal">
         <div class="modal-card">
@@ -680,7 +698,6 @@
             </div>
         </div>
     </div>
-
     <!-- ইউজার লোকেশন ম্যাপ মডাল -->
     <div class="modal-backdrop" id="userLocationMapModal">
         <div class="modal-card">
@@ -697,7 +714,6 @@
             </div>
         </div>
     </div>
-
     <!-- সদস্য এডিট মডালসমূহ -->
     <div class="modal-backdrop" id="samityEditPhotoModal">
         <div class="modal-card" style="max-width: 360px;">
@@ -710,7 +726,6 @@
             </div>
         </div>
     </div>
-
     <div class="modal-backdrop" id="samityEditInfoModal">
         <div class="modal-card" style="max-width: 380px;">
             <h4 style="color: var(--primary); margin-bottom: 8px;">✏️ নাম ও ফোন নম্বর পরিবর্তন</h4>
@@ -723,7 +738,6 @@
             </div>
         </div>
     </div>
-
     <div class="modal-backdrop" id="editRiderCombinedModal">
         <div class="modal-card" style="max-width: 380px;">
             <h4 style="color: var(--primary); margin-bottom: 8px;">✏️ রাইডারের নাম, ফোন ও ছবি এডিট</h4>
@@ -737,7 +751,6 @@
             </div>
         </div>
     </div>
-
     <script>
         function roundMoneyCalc(val) {
             const num = Number(val);
@@ -752,7 +765,6 @@
                 ? `<span style="color: #dc2626; font-weight: 700;">-৳${Math.abs(val)}</span>`
                 : `<span style="color: #059669; font-weight: 700;">৳${val}</span>`;
         }
-
         let toastTimeout = null;
         function showToast(msg, type = 'info') {
             const toast = document.getElementById("customToast");
@@ -763,7 +775,6 @@
             toastTimeout = setTimeout(() => { toast.style.display = "none"; }, 4000);
         }
         function hideToast() { document.getElementById("customToast").style.display = "none"; }
-
         const firebaseConfig = {
             apiKey: "AIzaSyB-ZGbRbYN_3ASW59cXQw4aKNvEOWzOodg",
             authDomain: "candrimabaikara-86815.firebaseapp.com",
@@ -776,7 +787,6 @@
         if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
         const db = firebase.database();
         const auth = firebase.auth();
-
         let allowedMasterGmail = "";
         let allowedMasterPhone = "";
         let allowedMasterPass = "";
@@ -785,7 +795,6 @@
         let pendingMasterOpenAfterAuth = false;
         let userLat = null, userLng = null;
         let serverTimeOffsetMs = 0;
-
         db.ref('.info/serverTimeOffset').on('value', s => serverTimeOffsetMs = Number(s.val() || 0));
         function getServerAlignedDate() { return new Date(Date.now() + serverTimeOffsetMs); }
         function getTodayDateKey() {
@@ -796,14 +805,12 @@
             const el = document.getElementById("liveClock");
             if (el) el.innerText = getServerAlignedDate().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
         }, 1000);
-
         if (navigator.geolocation) {
             navigator.geolocation.watchPosition(pos => {
                 userLat = pos.coords.latitude;
                 userLng = pos.coords.longitude;
             }, () => {}, { enableHighAccuracy: true });
         }
-
         function normalizeEmail(email) { return (email || "").trim().toLowerCase(); }
         function normalizePhoneDigits(p) { return (p || "").replace(/[^0-9]/g, ""); }
         function normalizeName(name) { return (name || "").trim().toLowerCase().replace(/\s+/g, ' '); }
@@ -816,7 +823,6 @@
         function getEffectiveMasterPhone() {
             return normalizePhoneDigits(allowedMasterPhone || (fourCashiersData.cashier1 && fourCashiersData.cashier1.phone) || "");
         }
-
         async function activateMasterDashboard(identityLabel, silent = false) {
             isMasterAuthenticated = true;
             document.getElementById("masterLoginGate").style.display = "none";
@@ -830,7 +836,6 @@
             refreshAllMasterViews();
             if (!silent) showToast(`👑 স্বাগতম! মাস্টার কন্ট্রোল চালু হয়েছে (${identityLabel})`, "success");
         }
-
         async function grantMasterFromAuthUser(user, silent = false) {
             if (!user || !user.email) return false;
             const emailNorm = normalizeEmail(user.email);
@@ -847,7 +852,6 @@
             }
             return await activateMasterDashboard(user.email, silent);
         }
-
         auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
         auth.onAuthStateChanged(async (user) => {
             currentSignedInUser = user || null;
@@ -862,7 +866,6 @@
                 }
             }
         });
-
         async function loginMasterWithGoogle() {
             const statusEl = document.getElementById("masterAuthStatusMsg");
             if (statusEl) { statusEl.style.color = "#1e40af"; statusEl.innerText = "🔄 Google সাইন-ইন খোলা হচ্ছে..."; }
@@ -882,7 +885,6 @@
                 }
             }
         }
-
         async function loginMasterWithPhone() {
             const statusEl = document.getElementById("masterAuthStatusMsg");
             const enteredPhone = normalizePhoneDigits(document.getElementById("masterLoginPhoneInput").value);
@@ -903,7 +905,6 @@
             }
             await activateMasterDashboard(enteredPhone, false);
         }
-
         async function loginMasterWithEmailPassword() {
             const statusEl = document.getElementById("masterAuthStatusMsg");
             const enteredEmail = normalizeEmail(document.getElementById("masterLoginEmailInput").value);
@@ -931,7 +932,6 @@
             try { await auth.signInWithEmailAndPassword(enteredEmail, enteredPass); } catch (e) {}
             await activateMasterDashboard(enteredEmail, false);
         }
-
         async function saveNewMasterGmail() {
             const newEmail = normalizeEmail(document.getElementById("newMasterGmailInput").value);
             const newPhone = normalizePhoneDigits(document.getElementById("newMasterPhoneInput").value);
@@ -943,7 +943,6 @@
             if (newPass) { await db.ref('masterAdminAuth/password').set(newPass); allowedMasterPass = newPass; }
             showToast(`✅ মাস্টার তথ্য সেভ হয়েছে (${newEmail})!`, "success");
         }
-
         async function logoutMasterGmailSession() {
             await auth.signOut().catch(() => {});
             isMasterAuthenticated = false;
@@ -951,7 +950,6 @@
             document.getElementById("masterLoginGate").style.display = "block";
             showToast("🚪 মাস্টার প্যানেল থেকে লগআউট সম্পন্ন হয়েছে।", "info");
         }
-
         /* ডাটাবেজ স্টেট ও ফাংশনসমূহ */
         const ALL_CASHIER_IDS = ["cashier1", "cashier2", "cashier3", "cashier4", "cashier5", "cashier6"];
         const PRESIDENT_ROLE_KEYS = ["chief", "pres", "vp", "sec"];
@@ -983,7 +981,6 @@
             { id: "_location", label: "লাইভ লোকেশন মনিটর" },
             { id: "_multiid", label: "আইডি/নাম সংখ্যা নির্ধারণ (১–৪)" }
         ];
-
         let presidentRolesConfig = {
             chief: { pass: "123456", showBottom: false, assignedPowers: [] },
             pres: { pass: "123456", showBottom: true, assignedPowers: [] },
@@ -991,12 +988,12 @@
             sec: { pass: "123456", showBottom: false, assignedPowers: [] }
         };
         let fourCashiersData = {
-            cashier1: { roleTitle: "ক্যাশিয়ার", name: "ক্যাশিয়ার ১", phone: "01700000001", photo: "https://via.placeholder.com/80?text=Cashier1", active: true, balance: 0, customPass: "123456" },
-            cashier2: { roleTitle: "ক্যাশিয়ার", name: "ক্যাশিয়ার ২", phone: "01700000002", photo: "https://via.placeholder.com/80?text=Cashier2", active: false, balance: 0, customPass: "123456" },
-            cashier3: { roleTitle: "ক্যাশিয়ার", name: "ক্যাশিয়ার ৩", phone: "01700000003", photo: "https://via.placeholder.com/80?text=Cashier3", active: false, balance: 0, customPass: "123456" },
-            cashier4: { roleTitle: "ক্যাশিয়ার", name: "ক্যাশিয়ার ৪", phone: "01700000004", photo: "https://via.placeholder.com/80?text=Cashier4", active: false, balance: 0, customPass: "123456" },
-            cashier5: { roleTitle: "ক্যাশিয়ার", name: "ক্যাশিয়ার ৫", phone: "01700000005", photo: "https://via.placeholder.com/80?text=Cashier5", active: false, balance: 0, customPass: "123456" },
-            cashier6: { roleTitle: "ক্যাশিয়ার", name: "ক্যাশিয়ার ৬", phone: "01700000006", photo: "https://via.placeholder.com/80?text=Cashier6", active: false, balance: 0, customPass: "123456" }
+            cashier1: { roleTitle: "ক্যাশিয়ার", name: "ক্যাশিয়ার ১", phone: "01700000001", photo: "https://via.placeholder.com/80?text=Cashier1", active: true, balance: 0, savingsWalletBalance: 0, customPass: "123456" },
+            cashier2: { roleTitle: "ক্যাশিয়ার", name: "ক্যাশিয়ার ২", phone: "01700000002", photo: "https://via.placeholder.com/80?text=Cashier2", active: false, balance: 0, savingsWalletBalance: 0, customPass: "123456" },
+            cashier3: { roleTitle: "ক্যাশিয়ার", name: "ক্যাশিয়ার ৩", phone: "01700000003", photo: "https://via.placeholder.com/80?text=Cashier3", active: false, balance: 0, savingsWalletBalance: 0, customPass: "123456" },
+            cashier4: { roleTitle: "ক্যাশিয়ার", name: "ক্যাশিয়ার ৪", phone: "01700000004", photo: "https://via.placeholder.com/80?text=Cashier4", active: false, balance: 0, savingsWalletBalance: 0, customPass: "123456" },
+            cashier5: { roleTitle: "ক্যাশিয়ার", name: "ক্যাশিয়ার ৫", phone: "01700000005", photo: "https://via.placeholder.com/80?text=Cashier5", active: false, balance: 0, savingsWalletBalance: 0, customPass: "123456" },
+            cashier6: { roleTitle: "ক্যাশিয়ার", name: "ক্যাশিয়ার ৬", phone: "01700000006", photo: "https://via.placeholder.com/80?text=Cashier6", active: false, balance: 0, savingsWalletBalance: 0, customPass: "123456" }
         };
         let standLeadersData = { chiefName: "সেট করা নেই", presName: "সেট করা নেই", vpName: "সেট করা নেই", secName: "সেট করা নেই" };
         let standSettings = { name: "চন্দ্রিমা বাইক স্ট্যান্ড", lat: null, lng: null };
@@ -1006,12 +1003,14 @@
         let samityPendingMembers = {};
         let samityPendingPayments = {};
         let pendingCashierTransfers = {};
+        let samityCashierHistory = {};
         let samityConfig = { registrationOpen: true, dailyQuota: 200, drawStartDate: "", drawDay: "Daily", drawTime: "21:00-21:30", forcedWinner: "", isLotteryCardLocked: true, memberIdQuotas: {} };
         let samityAllowedStatus = {};
         let liveUserLocations = {};
         let selectedCashierMemberForAdj = {};
         let unlockedMemberDeleteRows = {};
         let unlockedRiderDeleteRows = {};
+        let expandedCashierMonthlyHistory = {};
 
         function togglePowerLock(powerKey) {
             const container = document.getElementById(`containerPower${powerKey}`);
@@ -1029,7 +1028,6 @@
                 btn.className = "btn btn-success btn-xs";
             }
         }
-
         function compressImageToBase64(file, maxWidth = 250) {
             return new Promise((resolve) => {
                 if (!file) return resolve(null);
@@ -1048,7 +1046,6 @@
                 reader.readAsDataURL(file);
             });
         }
-
         /* Firebase Listeners */
         db.ref('masterAdminEmail').on('value', s => {
             if (s.exists()) allowedMasterGmail = normalizeEmail(s.val() || "");
@@ -1107,7 +1104,10 @@
             document.getElementById("adminForcedWinnerPhone").value = samityConfig.forcedWinner || "";
             if (samityConfig.drawStartDate) document.getElementById("adminDrawStartDate").value = samityConfig.drawStartDate;
             updateLotteryLockStatusUI();
-            if (isMasterAuthenticated) renderMemberMultiIdQuotaList();
+            if (isMasterAuthenticated) {
+                renderMemberMultiIdQuotaList();
+                renderFourCashierPanels();
+            }
         });
         db.ref('tanSamity/approvedMembers').on('value', snap => {
             samityApprovedMembers = snap.val() || {};
@@ -1129,6 +1129,13 @@
             pendingCashierTransfers = snap.val() || {};
             if (isMasterAuthenticated) renderFourCashierPanels();
         });
+        db.ref('tanSamity/cashierHistory').on('value', snap => {
+            samityCashierHistory = snap.val() || {};
+            if (isMasterAuthenticated) {
+                renderFourCashierPanels();
+                renderCashierTransactionsHistory();
+            }
+        });
         db.ref('liveUserLocations').on('value', snap => {
             liveUserLocations = snap.val() || {};
             if (isMasterAuthenticated) renderMembersLiveLocationsMonitor();
@@ -1141,7 +1148,6 @@
             }
         });
         db.ref('activeSerials').on('value', snap => activeSerials = snap.val() || {});
-
         function refreshAllMasterViews() {
             updateLotteryLockStatusUI();
             renderMasterAssignPowerList();
@@ -1156,7 +1162,6 @@
             renderMemberMultiIdQuotaList();
             populateSpecialRiderDropdowns();
         }
-
         /* অ্যাপ চালু/বন্ধ ও কাজ বরাদ্দ */
         async function saveMasterAppControl() {
             const enabled = document.getElementById("masterAppEnabled").checked;
@@ -1190,7 +1195,6 @@
             }
             showToast("✅ দায়িত্ব বরাদ্দ সেভ হয়েছে।", "success");
         }
-
         /* লটারি কার্ড লক/আনলক */
         function updateLotteryLockStatusUI() {
             const isLocked = samityConfig.isLotteryCardLocked !== false;
@@ -1208,7 +1212,6 @@
             await db.ref('tanSamity/config/isLotteryCardLocked').set(nextState);
             showToast(nextState ? "🔒 লটারি কার্ড লক করা হয়েছে।" : "🔓 লটারি কার্ড আনলক করা হয়েছে।", "info");
         }
-
         /* সভাপতি প্যানেল ও ক্যাশিয়ার পাসওয়ার্ড ম্যানেজার */
         function renderMasterAdminSubPasswordsViewer() {
             const container = document.getElementById("masterSubAdminPasswordsViewerContainer");
@@ -1286,6 +1289,102 @@
             showToast("✅ নতুন পাসওয়ার্ড সেভ হয়েছে!", "success");
         }
 
+        /* ১ মাসের ক্যাশিয়ার হিস্ট্রি ও ফান্ড হিসাব helper */
+        function getCashierOneMonthSummary(cid) {
+            const thirtyDaysAgoMs = Date.now() - (30 * 24 * 60 * 60 * 1000);
+            const quotaTarget = roundMoneyCalc(samityConfig.dailyQuota) || 200;
+            const historyList = Object.values(samityCashierHistory || {}).filter(item => {
+                if (!item || item.cashierId !== cid) return false;
+                const ts = Number(item.timestamp || 0);
+                return !ts || ts >= thirtyDaysAgoMs;
+            });
+
+            const perMemberMap = {};
+            let totalSavingsCollected = 0;
+            let totalFundCashCollected = 0;
+
+            historyList.forEach(item => {
+                const amt = roundMoneyCalc(item.amount || 0);
+                const isAdd = item.type !== 'sub';
+                const signedAmt = isAdd ? amt : -amt;
+                const isFundEntry = item.isFund === true || item.entryType === 'fund' || String(item.note || '').includes('ফান্ড');
+
+                if (isFundEntry) {
+                    totalFundCashCollected = calcAdd(totalFundCashCollected, signedAmt);
+                }
+
+                const mPhone = normalizePhoneDigits(item.memberPhone || "");
+                const mName = (item.memberName || "").trim();
+                if (!isFundEntry && (mPhone || mName)) {
+                    const key = mPhone || normalizeName(mName);
+                    if (!perMemberMap[key]) {
+                        perMemberMap[key] = {
+                            name: mName || mPhone,
+                            phone: mPhone,
+                            collected: 0,
+                            savings: 0,
+                            fundCash: 0
+                        };
+                    }
+                    perMemberMap[key].collected = calcAdd(perMemberMap[key].collected, signedAmt);
+                    const savAmt = roundMoneyCalc(item.savingsAmount || 0);
+                    if (savAmt > 0) {
+                        perMemberMap[key].savings = calcAdd(perMemberMap[key].savings, isAdd ? savAmt : -savAmt);
+                    }
+                }
+
+                const explicitSavings = roundMoneyCalc(item.savingsAmount || 0);
+                if (explicitSavings > 0) {
+                    totalSavingsCollected = calcAdd(totalSavingsCollected, isAdd ? explicitSavings : -explicitSavings);
+                } else if (!isFundEntry && (String(item.note || '').includes('সঞ্চয়') || item.entryType === 'savings')) {
+                    totalSavingsCollected = calcAdd(totalSavingsCollected, signedAmt);
+                }
+            });
+
+            const cashierObj = fourCashiersData[cid] || {};
+            if (totalFundCashCollected === 0 && roundMoneyCalc(cashierObj.savingsWalletBalance || 0) > 0) {
+                totalFundCashCollected = roundMoneyCalc(cashierObj.savingsWalletBalance || 0);
+            }
+
+            return {
+                quotaTarget,
+                perMemberList: Object.values(perMemberMap),
+                totalSavingsCollected,
+                totalFundCashCollected,
+                totalEntriesCount: historyList.length
+            };
+        }
+
+        function toggleCashierMonthlyHistory(cid) {
+            expandedCashierMonthlyHistory[cid] = !expandedCashierMonthlyHistory[cid];
+            renderFourCashierPanels();
+        }
+
+        async function addFundCashForCashier(cid) {
+            const inputEl = document.getElementById(`cFundCashInput_${cid}`);
+            const amt = roundMoneyCalc(inputEl ? inputEl.value : 0);
+            if (amt <= 0) { showToast("⚠️ ফান্ডে ক্যাশ জমার পরিমাণ দিন।", "error"); return; }
+            const cashier = fourCashiersData[cid] || {};
+            const curFundBal = roundMoneyCalc(cashier.savingsWalletBalance || 0);
+            const nextFundBal = calcAdd(curFundBal, amt);
+            await db.ref(`standConfig/fourCashiers/${cid}/savingsWalletBalance`).set(nextFundBal);
+            await db.ref('tanSamity/cashierHistory').push({
+                cashierId: cid,
+                cashierName: cashier.name || cid,
+                memberName: "ফান্ড ক্যাশ কালেকশন",
+                memberPhone: "",
+                amount: amt,
+                savingsAmount: 0,
+                isFund: true,
+                entryType: 'fund',
+                type: 'add',
+                note: "ফান্ড ক্যাশ কালেকশন",
+                timestamp: Date.now()
+            });
+            if (inputEl) inputEl.value = "";
+            showToast(`✅ ${cashier.name || cid}-এর ফান্ডে ৳${amt} ক্যাশ কালেকশন যোগ হয়েছে!`, "success");
+        }
+
         /* ক্যাশিয়ার প্যানেলসমূহ */
         function toggleCashierMemberPicker(cid) {
             const el = document.getElementById(`cashierMemberPickerList_${cid}`);
@@ -1303,6 +1402,7 @@
                 const titleEl = document.getElementById(`cashierBoxHeaderTitle_${cid}`);
                 if (!bodyEl) return;
                 const c = fourCashiersData[cid] || {};
+                const isCashierOne = cid === "cashier1";
                 if (titleEl) titleEl.innerText = `ক্যাশিয়ার প্যানেল ${idx + 1} (${c.name || 'সেট নেই'})`;
                 const myPending = Object.values(samityPendingPayments).filter(p => p.status === 'pending' && p.cashierId === cid);
                 const pendingHtml = myPending.length === 0
@@ -1316,11 +1416,37 @@
                             </div>
                         </div>
                     `).join('');
-
                 const approvedEntries = Object.entries(samityApprovedMembers);
                 if (!selectedCashierMemberForAdj[cid] && approvedEntries.length > 0) selectedCashierMemberForAdj[cid] = approvedEntries[0][0];
                 const curPhone = selectedCashierMemberForAdj[cid] || "";
                 const picked = samityApprovedMembers[curPhone];
+
+                const minusButtonHtml = isCashierOne
+                    ? `<button class="btn btn-danger btn-xs" style="flex:1;" onclick="cashierDirectAdjustMemberWallet('${cid}', 'sub')">⚡ - মাইনাস</button>`
+                    : ``;
+
+                const monthSummary = getCashierOneMonthSummary(cid);
+                const isHistoryOpen = expandedCashierMonthlyHistory[cid] === true;
+                const memberHistoryRowsHtml = monthSummary.perMemberList.length === 0
+                    ? `<div style="font-size:11px; color:#64748b; text-align:center; padding:6px;">গত ১ মাসে এই ক্যাশিয়ারের কোনো সদস্যের কালেকশন রেকর্ড নেই।</div>`
+                    : monthSummary.perMemberList.map(row => {
+                        const collectedVal = roundMoneyCalc(row.collected || 0);
+                        const quotaStatusText = collectedVal >= monthSummary.quotaTarget
+                            ? `এই লোকের ${monthSummary.quotaTarget} টাকা কালেক্ট করেছে`
+                            : `কালেক্ট: ৳${collectedVal}`;
+                        return `
+                            <div class="cashier-history-item-line">
+                                <div>
+                                    <strong style="color:#0f172a;">${row.name}</strong>${row.phone ? ` <span style="color:#64748b;">(${row.phone})</span>` : ''}
+                                    <span class="cashier-quota-collected-tag">${quotaStatusText}</span>
+                                </div>
+                                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                                    <span style="font-weight:700; color:#059669;">মোট: ৳${collectedVal}</span>
+                                    <span class="cashier-fund-inline-tag">ফান্ড ক্যাশ: ৳${monthSummary.totalFundCashCollected}</span>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
 
                 bodyEl.innerHTML = `
                     <div style="display:flex; justify-content:space-between; align-items:center; background:#dcfce7; padding:6px 8px; border-radius:6px; margin-bottom:8px;">
@@ -1343,7 +1469,7 @@
                         <button class="btn btn-success btn-block btn-xs" onclick="saveSingleCashierConfig('${cid}')">💾 ক্যাশিয়ার তথ্য সেভ করুন</button>
                     </div>
                     <div style="background:#eff6ff; border:1px solid #93c5fd; border-radius:8px; padding:8px; margin-bottom:8px;">
-                        <div style="font-size:11px; font-weight:700; color:#1e40af; margin-bottom:4px;">💳 সদস্যের মেইন ওয়ালেট প্লাস / মাইনাস:</div>
+                        <div style="font-size:11px; font-weight:700; color:#1e40af; margin-bottom:4px;">💳 সদস্যের মেইন ওয়ালেট ${isCashierOne ? 'প্লাস / মাইনাস' : 'প্লাস (জমা)'}:</div>
                         <button type="button" class="cashier-member-picker-btn" onclick="toggleCashierMemberPicker('${cid}')">
                             <span style="font-size:11.5px; font-weight:700;">${picked ? `${picked.name} (${curPhone}) - ${formatSignedMoneyHTML(picked.weeklyPaid || 0)}` : 'সদস্য নির্বাচন করুন'}</span>
                             <span style="font-size:11px; color:#0284c7;">▼</span>
@@ -1359,17 +1485,33 @@
                         <div class="form-group"><input type="number" id="cAdjAmount_${cid}" class="form-control" placeholder="টাকার পরিমাণ (৳)" step="any"></div>
                         <div style="display:flex; gap:5px;">
                             <button class="btn btn-success btn-xs" style="flex:1;" onclick="cashierDirectAdjustMemberWallet('${cid}', 'add')">⚡ + জমা</button>
-                            <button class="btn btn-danger btn-xs" style="flex:1;" onclick="cashierDirectAdjustMemberWallet('${cid}', 'sub')">⚡ - মাইনাস</button>
+                            ${minusButtonHtml}
                         </div>
                     </div>
                     <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:6px;">
                         <div style="font-size:11px; font-weight:700; margin-bottom:4px;">📥 পেন্ডিং পেমেন্ট (${myPending.length}):</div>
                         ${pendingHtml}
                     </div>
+                    <div class="cashier-monthly-history-box" id="cashierMonthlyHistoryBox_${cid}">
+                        <div class="cashier-monthly-history-header">
+                            <strong style="font-size:11.5px; color:#1e293b;">📅 ${c.name || ('ক্যাশিয়ার ' + (idx + 1))} — ১ মাসের হিস্ট্রি</strong>
+                            <button type="button" class="btn btn-info btn-xs" onclick="toggleCashierMonthlyHistory('${cid}')">${isHistoryOpen ? '▲ হিস্ট্রি লুকান' : '▼ ১ মাসের হিস্ট্রি দেখুন'}</button>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; background:#e0f2fe; border:1px solid #bae6fd; border-radius:6px; padding:5px 8px; margin-bottom:6px; font-size:11px;">
+                            <span><strong>সঞ্চয় কালেক্ট (১ মাস):</strong> ${formatSignedMoneyHTML(monthSummary.totalSavingsCollected)}</span>
+                            <span class="cashier-fund-inline-tag">ফান্ড ক্যাশ কালেক্ট: ৳${monthSummary.totalFundCashCollected}</span>
+                        </div>
+                        <div style="display:flex; gap:5px; margin-bottom:6px;">
+                            <input type="number" id="cFundCashInput_${cid}" class="form-control" placeholder="ফান্ডে ক্যাশ কালেকশন (৳)" step="any" style="padding:4px 7px; font-size:11.5px;">
+                            <button type="button" class="btn btn-primary btn-xs" onclick="addFundCashForCashier('${cid}')">💰 ফান্ড জমা</button>
+                        </div>
+                        <div id="cashierMonthlyHistoryList_${cid}" style="display:${isHistoryOpen ? 'block' : 'none'}; max-height:210px; overflow-y:auto;">
+                            ${memberHistoryRowsHtml}
+                        </div>
+                    </div>
                 `;
             });
         }
-
         async function saveSingleCashierConfig(cid) {
             const name = document.getElementById(`cName_${cid}`).value.trim();
             const phone = document.getElementById(`cPhone_${cid}`).value.trim();
@@ -1382,8 +1524,11 @@
             await db.ref(`standConfig/fourCashiers/${cid}`).set({ ...fourCashiersData[cid], roleTitle: "ক্যাশিয়ার", name, phone, customPass, active, photo });
             showToast(`✅ ${name}-এর তথ্য সেভ হয়েছে!`, "success");
         }
-
         async function cashierDirectAdjustMemberWallet(cid, type) {
+            if (type === 'sub' && cid !== 'cashier1') {
+                showToast("⚠️ শুধুমাত্র ক্যাশিয়ার ১-এর মাইনাস বাটন অনুমোদিত।", "error");
+                return;
+            }
             const mPhone = selectedCashierMemberForAdj[cid];
             const amt = roundMoneyCalc(document.getElementById(`cAdjAmount_${cid}`).value);
             if (!mPhone || !samityApprovedMembers[mPhone] || amt <= 0) { showToast("⚠️ সদস্য ও পরিমাণ দিন।", "error"); return; }
@@ -1391,11 +1536,13 @@
             const cashier = fourCashiersData[cid] || {};
             const curWallet = roundMoneyCalc(member.weeklyPaid || 0);
             const curCashierBal = roundMoneyCalc(cashier.balance || 0);
+            const curMemberSavings = roundMoneyCalc(member.savingsBalance || 0);
             if (type === 'add') {
                 const curTotal = Math.max(0, roundMoneyCalc(member.totalDepositedPool ?? member.weeklyQuotaPool ?? member.dailyDrawPaid ?? 0));
                 const nextTotal = calcAdd(curTotal, amt);
                 await db.ref(`tanSamity/approvedMembers/${mPhone}`).update({
                     weeklyPaid: calcAdd(curWallet, amt),
+                    savingsBalance: calcAdd(curMemberSavings, amt),
                     totalDepositedPool: nextTotal,
                     weeklyQuotaPool: nextTotal,
                     dailyDrawPaid: nextTotal
@@ -1407,12 +1554,11 @@
             }
             await db.ref('tanSamity/cashierHistory').push({
                 cashierId: cid, cashierName: cashier.name || cid, memberName: member.name, memberPhone: mPhone,
-                amount: amt, type, note: `মাস্টার অ্যাডমিন (${type === 'add' ? '+ জমা' : '- মাইনাস'})`, timestamp: Date.now()
+                amount: amt, savingsAmount: type === 'add' ? amt : 0, type, note: `মাস্টার অ্যাডমিন (${type === 'add' ? '+ জমা ও সঞ্চয়' : '- মাইনাস'})`, timestamp: Date.now()
             });
             document.getElementById(`cAdjAmount_${cid}`).value = "";
             showToast("✅ ব্যালেন্স আপডেট হয়েছে!", "success");
         }
-
         async function approveSamityPaymentByCashier(reqId, cashierId) {
             const req = samityPendingPayments[reqId];
             if (!req || req.status !== 'pending') return;
@@ -1420,14 +1566,26 @@
             const amt = roundMoneyCalc(req.amount) || 0;
             if (member) {
                 const curWallet = roundMoneyCalc(member.weeklyPaid || 0);
+                const curMemberSavings = roundMoneyCalc(member.savingsBalance || 0);
                 const curTotal = Math.max(0, roundMoneyCalc(member.totalDepositedPool ?? member.weeklyQuotaPool ?? member.dailyDrawPaid ?? 0));
                 const nextTotal = calcAdd(curTotal, amt);
                 await db.ref(`tanSamity/approvedMembers/${req.targetPhone}`).update({
-                    weeklyPaid: calcAdd(curWallet, amt), totalDepositedPool: nextTotal, weeklyQuotaPool: nextTotal, dailyDrawPaid: nextTotal
+                    weeklyPaid: calcAdd(curWallet, amt), savingsBalance: calcAdd(curMemberSavings, amt), totalDepositedPool: nextTotal, weeklyQuotaPool: nextTotal, dailyDrawPaid: nextTotal
                 });
             }
             const curCashierBal = roundMoneyCalc(fourCashiersData[cashierId]?.balance || 0);
             await db.ref(`standConfig/fourCashiers/${cashierId}/balance`).set(calcAdd(curCashierBal, amt));
+            await db.ref('tanSamity/cashierHistory').push({
+                cashierId,
+                cashierName: fourCashiersData[cashierId]?.name || cashierId,
+                memberName: req.targetName || member?.name || req.targetPhone,
+                memberPhone: req.targetPhone || "",
+                amount: amt,
+                savingsAmount: amt,
+                type: 'add',
+                note: `পেমেন্ট অ্যাপ্রুভ (${req.paymentMethod || 'bKash'})`,
+                timestamp: Date.now()
+            });
             await db.ref('tanSamity/pendingPayments/' + reqId + '/status').set('approved');
             showToast("✅ পেমেন্ট অ্যাপ্রুভ হয়েছে!", "success");
         }
@@ -1435,7 +1593,6 @@
             await db.ref('tanSamity/pendingPayments/' + reqId + '/status').set('rejected');
             showToast("❌ পেমেন্ট বাতিল করা হয়েছে।", "info");
         }
-
         function renderCashierTransactionsHistory() {
             const summaryBar = document.getElementById("cashierTotalSummaryBar");
             const gridContainer = document.getElementById("cashierIndividualBalancesGrid");
@@ -1449,7 +1606,6 @@
             if (summaryBar) summaryBar.innerHTML = `💰 ৬ জন ক্যাশিয়ারের সর্বমোট ব্যালেন্স: ${formatSignedMoneyHTML(total)}`;
             if (gridContainer) gridContainer.innerHTML = html;
         }
-
         /* সিডিউল, উইনার, রেজিস্ট্রেশন ও মেম্বার ম্যানেজমেন্ট */
         function to24HourFromInput(timeStr, ampm) {
             const parts = (timeStr || "09:00").trim().split(":");
@@ -1593,7 +1749,6 @@
             await db.ref('tanSamity/config').update({ lastOfficialWinnerTimestamp: 0, officialDrawCooldownUntil: 0, officialDrawCompletedForDate: "" });
             showToast("🔄 নতুন রাউন্ডের হিসাব রিসেট সম্পন্ন!", "success");
         }
-
         /* নেতৃবৃন্দ, নোটিশ, GPS, রাইডার, লোকেশন ও মাল্টি-আইডি */
         async function saveLeadersInfo() {
             const newLeaders = {
@@ -1771,4 +1926,3 @@
     </script>
 </body>
 </html>
-
